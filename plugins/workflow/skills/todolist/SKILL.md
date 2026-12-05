@@ -5,13 +5,22 @@ description: Helps user plan a feature and create a todo list for it.
 
 # Planning
 
-1. Ask user questions so we can develop a thorough, step-by-step spec for this idea. Each question should build on previous answers, and our end goal is to have a detailed specification user can hand off to an agent. Let’s do this iteratively and dig into every relevant detail. On every question give user clear recommendation with it's wins and loses, and clear winner, always choose difficulty but fast and efficient over easy and slow.
+## 0. Learn the project's conventions
 
+Before asking anything, read the repository's agent instructions (`CLAUDE.md`, `AGENTS.md`), its docs index (`docs/README.md` or similar) and any existing plans. If the project already has a place and format for specs, plans, feature docs or ADRs, use it. Otherwise use these defaults:
 
+- Plans (temporary): `docs/plans/<name>/spec.md` and `docs/plans/<name>/todo.md`
+- Living feature docs: `docs/features/<capability>.md`
+- Architecture decisions: `docs/adr/`
 
-When finished save specs in the docs/plans/<name>/spec.md file, build schemas and drawings. Read [docs/README.md](../../../docs/README.md) first: plans are temporary, and the living description belongs in docs/features/.
+## 1. Spec
 
-2. Draft a detailed, step-by-step blueprint for building this feature. Then, once you have a solid plan, break it down into phases that build on each other. Look at these phases and then go another round to break it into small steps. review the results and make sure that the steps are small enough to be implemented safely, but big enough to move the feature forward. 
+Ask the user questions to develop a thorough, step-by-step spec for this idea. Each question builds on the previous answers; the end goal is a detailed specification the user can hand to an agent. Work iteratively and dig into every relevant detail. With every question give a clear recommendation, its wins and losses, and a clear winner. Prefer the harder but fast and efficient option over the easy and slow one.
 
-When finished save todos in the docs/plans/<name>/todo.md file. Its last item is always: fold the result into docs/features/<capability>.md (and an ADR only for an architecture decision, docs/README.md rule 5), repoint links to the plan, move still-wanted open items to another plan or docs/plans/backlog.md, then delete docs/plans/<name>/.
+When finished, save the spec in the plan folder (`spec.md`), including schemas and diagrams where they help.
 
+## 2. Todo list
+
+Draft a detailed, step-by-step blueprint for building the feature. Once the plan is solid, break it into phases that build on each other. Then go another round and break the phases into small steps. Review the result: each step should be small enough to implement safely, but big enough to move the feature forward. Mark which phases are independent (share no files, don't need each other's results) so they can run in parallel.
+
+When finished, save the todos in the plan folder (`todo.md`). Its last item is always: fold the result into the living feature doc (and an ADR only for an architecture decision), repoint links to the plan, move still-wanted open items to another plan or a backlog, then delete the plan folder.
