@@ -1,0 +1,11 @@
+{
+  "name": "mathe-skills",
+  "owner": { "name": "Mathe-S" },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./plugins/workflow",
+      "description": "Planning and implementation skills: todolist, implement"
+    }
+  ]
+}
